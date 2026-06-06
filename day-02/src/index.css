@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+
+  --color-background: #07080c;
+  --color-surface: #11131a;
+  --color-foreground: #f4f6fb;
+  --color-muted: #9aa3b8;
+  --color-accent: #4f8cff;
+  --color-accent-glow: #2b5cff;
+}
+
+@layer base {
+  body {
+    @apply m-0 min-h-svh overflow-x-hidden bg-background font-sans text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 70%);
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      ellipse 80% 55% at 50% 100%,
+      rgba(43, 92, 255, 0.45) 0%,
+      rgba(43, 92, 255, 0.12) 40%,
+      transparent 70%
+    );
+  }
+
+  .sketch-box {
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    box-shadow:
+      2px 2px 0 0 currentColor,
+      -1px 1px 0 0 rgba(255, 255, 255, 0.15);
+    transform: rotate(-1.5deg);
+  }
+}

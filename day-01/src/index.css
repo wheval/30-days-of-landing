@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/* Nimbu Demo — display / headlines (files in public/fonts/) */
+@font-face {
+  font-family: 'Nimbu Demo';
+  src: url('/fonts/NimbuDemo-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nimbu Demo';
+  src: url('/fonts/NimbuDemo-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nimbu Demo';
+  src: url('/fonts/NimbuDemo-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nimbu Demo';
+  src: url('/fonts/NimbuDemo-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Nimbu Demo', system-ui, sans-serif;
+
+  --color-primary: #f4a7d6;
+  --color-primary-foreground: #331a1a;
+  --color-secondary: #ffffff;
+  --color-secondary-foreground: #331a1a;
+  --color-tertiary: #e8e4dc;
+  --color-background: #fcf9f6;
+  --color-background-hero: #105036;
+  --color-foreground: #3c2415;
+  --color-foreground-inverse: #ffffff;
+  --color-muted: #6b5c52;
+  --color-border: #d9d4cb;
+  --color-shadow: #331a1a;
+  --color-shadow-secondary: #0a2e24;
+
+  --shadow-brutal: 4px 4px 0 0 var(--color-shadow);
+  --shadow-brutal-secondary: 4px 4px 0 0 var(--color-shadow-secondary);
+  --shadow-card: 0 20px 50px rgba(45, 27, 20, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply m-0 min-h-svh bg-background font-sans text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .hero-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  .shadow-brutal-primary {
+    box-shadow: var(--shadow-brutal);
+  }
+
+  .shadow-brutal-secondary-btn {
+    box-shadow: var(--shadow-brutal-secondary);
+  }
+
+  .shadow-card-float {
+    box-shadow: var(--shadow-card);
+  }
+}
